@@ -1,0 +1,65 @@
+{
+  "title": "Shortest Shadow Paths and Simultaneous Endpoint Catalogs on Combinatorial Cubes (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib answering Open Problem 3.5 of Alexander E. Black (Mathematical Programming 2026; arXiv:2403.04886v2) in the negative for every geometric realization of every combinatorial d-cube. We prove five Palomar Comparator-checked headline theorems: (1) for every dimension d, realized combinatorial d-cube P, starting vertex u, and arbitrary target linear objective c (including targets whose optimal face F has positive dimension), there exists an auxiliary linear objective w uniquely maximized on P.body at P.point u whose shadow pencil w + t * c traces a non-degenerate edge path to the unique vertex v in F nearest to u in the exposed-edge graph P.graph, making exactly P.graph.dist u v <= d pivots (shortestShadowPaths); (2) for every prescribed coordinate ordering order : Fin d ≃ Fin d, there exist simultaneous endpoint catalogs w, c : Vertex d -> Objective d exposing every vertex uniquely and routing all ordered pairs (u, v) along the exact geodesic flipping differing coordinates in the prescribed order (endpointCatalog); and (3)-(5) three geometric bridge theorems identifying Mathlib's IsExposed, extremePoints, and exposed edge segments on P.body with the combinatorial cube face lattice (exposed_iff_box_hull, extremePoints_body, exposed_edge_segment). All proofs are checked by the Lean 4.35.0 kernel with zero sorry outside Challenge.lean, zero native_decide, and only the three standard axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "polytopes",
+    "combinatorial cubes",
+    "shadow vertex simplex method",
+    "shadow paths",
+    "coherent monotone paths",
+    "linear programming",
+    "convex geometry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s10107-026-02325-5",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2403.04886",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1002/nav.3800020106",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/20m1315646",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2001.09575",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2204.09129",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2603.05482",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2607.11628",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

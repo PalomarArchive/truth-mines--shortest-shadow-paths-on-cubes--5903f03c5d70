@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ShortestShadowPathsOnCubes.shortestShadowPaths",
+    "ShortestShadowPathsOnCubes.endpointCatalog",
+    "ShortestShadowPathsOnCubes.exposed_iff_box_hull",
+    "ShortestShadowPathsOnCubes.extremePoints_body",
+    "ShortestShadowPathsOnCubes.exposed_edge_segment"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,312 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Shortest Shadow Paths and Simultaneous Endpoint Catalogs on Combinatorial Cubes
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib answering Open Problem 3.5 of Alexander E.
+    Black (Mathematical Programming, 2026; doi:10.1007/s10107-026-02325-5; arXiv:2403.04886v2) in
+    the negative for every geometric realization of every combinatorial d-cube. Black asked whether
+    for each dimension d there exists a d-dimensional combinatorial cube C_d for which every shadow
+    path between a fixed pair of vertices has length exponential in d. Directly over Mathlib's
+    convexHull, affineSpan, IsExposed, extremePoints, segment, and SimpleGraph.dist, we prove five
+    Palomar Comparator-checked headline theorems in Challenge.lean: (1) Fixed-objective shortest
+    shadow path (shortestShadowPaths): for every dimension d, every geometric realization P of a
+    combinatorial d-cube, every starting vertex u, and every target linear objective c (including
+    degenerate targets whose maximizing face F has positive dimension), there exists an auxiliary
+    linear objective w uniquely maximized on P.body at P.point u whose shadow pencil w + t * c
+    (t >= 0) traces a non-degenerate edge path to the unique vertex v in F nearest to u in the
+    exposed-edge graph P.graph, making exactly P.graph.dist u v <= d pivots; (2) Simultaneous
+    endpoint catalogs (endpointCatalog): for every prescribed coordinate ordering
+    order : Fin d ≃ Fin d, there exist two vertex-indexed catalogs w, c : Vertex d -> Objective d
+    such that each w u uniquely exposes u, each c v uniquely exposes v, and for every ordered pair
+    (u, v) simultaneously, the pencil w u + t * c v traces the exact geodesic flipping the
+    differing coordinates of u and v in the prescribed order; and (3)-(5) three geometric bridge
+    theorems proving that the nonempty Mathlib exposed faces of P.body are precisely the convex
+    hulls of the combinatorial coordinate faces box s u (exposed_iff_box_hull), the Mathlib
+    extreme points of P.body are precisely Set.range P.point (extremePoints_body), and every edge
+    of P.graph is exposed as the full geometric line segment segment ℝ (P.point u) (P.point v)
+    (exposed_edge_segment). Whereas Blanchard, De Loera, and Louveaux (2021) established monotone
+    diameter d on combinatorial cubes for ordinary monotone paths and Black (2026) and Black and
+    Xue (2026) constructed general simple polytopes with exponentially long shortest shadow or
+    coherent monotone paths, these theorems show that single-pencil shadow geodesics of length at
+    most d exist on every realization of every combinatorial cube without lattice or parallelism
+    assumptions. Every proof is checked by the Lean 4.35.0 kernel with zero sorry outside
+    Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+    - math.OC
+  msc2020:
+    - 52B05
+    - 52B12
+    - 90C05
+    - 90C49
+sources:
+  - title: >-
+      Shortest Shadow Paths and Simultaneous Endpoint Catalogs on All Combinatorial Cubes
+    type: original-proof
+    authors:
+      - Toru Tanaka
+    relationship: other
+    note: >-
+      Original proofs and self-contained Lean 4.35.0 formalization answering Open Problem 3.5 of
+      Alexander E. Black (Mathematical Programming, 2026; doi:10.1007/s10107-026-02325-5;
+      arXiv:2403.04886v2) in the negative via fixed-objective shortest shadow paths for arbitrary
+      target objectives (FixedObjective.lean, GraphDistance.lean), simultaneous endpoint catalogs
+      for all ordered vertex pairs in any prescribed coordinate order (FacetWeights.lean,
+      CatalogScores.lean, CatalogWindows.lean, EndpointCatalog.lean), and Mathlib convex-geometry
+      bridges (ExposedGeometry.lean, RealizedFaces.lean). Literature search supporting originality
+      (conducted 2026-12-05T23:37Z through 2026-12-06T01:34Z UTC): a structured 12-venue public
+      search (up to 5 results kept per query per venue, excluding this repository; all 12 venues
+      returned status ok on 2026-12-06T01:34:13Z UTC) queried (1) google-deepmind/formal-conjectures
+      GitHub PRs/issues, (2) GitHub-wide issues/PRs, (3) GitHub public repositories, (4) GitHub
+      code search, (5) Palomar Registry API (data.palomar-registry.org), (6)
+      lefttosolve2/open-math-agents, (7) arXiv API (export.arxiv.org), (8) OpenAlex Works API
+      (api.openalex.org), (9) Hexagon Math API (hexagonmath.org), (10) Zenodo API (zenodo.org),
+      (11) isitsolved.com, and (12) five watched public AI-math/Lean repositories
+      (kolinhuang0427/open-math-results, kolinhuang0427/open-conjectures,
+      LuminaBench/solved-conjectures, openai/math, jaakkokulhia/game-theory-pack) using 11 exact
+      query strings across five sweeps: "combinatorial cube shadow paths", "shortest shadow path",
+      "simplex pivot rule lower bound", "monotone paths simplex shadow", "combinatorial cube Bland
+      shadow", "monotone shadow geodesics", "shadow pivot cube", "coherent monotone paths deformed
+      cube", "facet disjoint paths shadow polytope", "shortest shadow optimal face", and "coherent
+      monotone path cubical face". In addition, on 2026-12-06 we queried the live Palomar Registry
+      API for "shadow" and inspected all 7 OpenAlex-indexed forward citations of Black
+      (doi:10.1007/s10107-026-02325-5 / doi:10.48550/arXiv.2403.04886; OpenAlex work W7125966413).
+      Findings: the 12-venue sweeps returned only unrelated lexical matches (software issues,
+      unrelated Zenodo deposits, and an unrelated permutohedron report), the live Palomar Registry
+      contained no shadow-simplex or combinatorial-cube shadow-path entry, and the 7 forward
+      citations of Black (including Black and Steiner 2026 and Black and Xue 2026 listed below)
+      addressed shortest-path complexity on general simple polytopes, smoothed simplex analysis,
+      incoherent monotone paths on general polytopes with more than 2d facets, ranking-based pivot
+      lower bounds, nonlinear active-set lower bounds, and iterative refinement. No prior negative
+      resolution of Black's Open Problem 3.5, no prior fixed-objective shortest shadow theorem for
+      all realizations of combinatorial cubes, and no prior simultaneous endpoint catalog theorem
+      was found in any searched venue. Disclosure: zero relevant hits across these 12 public venues
+      and forward-citation sweeps do not prove absolute priority; unpublished work, conference
+      talks, paywalled or non-English literature not indexed in these APIs, or results using
+      different terminology outside the searched venues were not covered, so priority outside the
+      searched venues cannot be ruled out.
+  - title: "Exponential Lower Bounds for Many Pivot Rules for the Simplex Method"
+    type: paper
+    id: "doi:10.1007/s10107-026-02325-5"
+    authors:
+      - Alexander E. Black
+    relationship: other
+    note: >-
+      Mathematical Programming (published online 2026-01-28; also arXiv:2403.04886v2,
+      doi:10.48550/arXiv.2403.04886). Section 2 defines shadow paths via normal-cone intersections
+      along the objective segment between w and c; Theorems 1.1 and 1.2 prove exponential lower
+      bounds on shortest shadow paths for simple polytopes with 3n and 4n facets; Open Problem 3.5
+      asks whether every shadow path between a fixed pair of vertices on an n-dimensional
+      combinatorial cube can be exponentially long, which is answered here in the negative.
+  - title: "The computational algorithm for the parametric objective function"
+    type: paper
+    id: "doi:10.1002/nav.3800020106"
+    authors:
+      - Saul Gass
+      - Thomas Saaty
+    relationship: other
+    note: >-
+      Naval Research Logistics Quarterly 2(1–2) (1955), 39–45. Introduces the parametric linear
+      programming formulation underlying the shadow-vertex simplex method.
+  - title: "On the Length of Monotone Paths in Polyhedra"
+    type: paper
+    id: "doi:10.1137/20m1315646"
+    authors:
+      - Moïse Blanchard
+      - Jesús A. De Loera
+      - Quentin Louveaux
+    relationship: other
+    note: >-
+      SIAM Journal on Discrete Mathematics 35(3) (2021), 1746–1768 (also arXiv:2001.09575,
+      doi:10.48550/arXiv.2001.09575). Theorem 2.1 establishes monotone diameter d on combinatorial
+      cubes for ordinary monotone paths without the single-pencil shadow coherence requirement
+      proved here.
+  - title: "Small Shadows of Lattice Polytopes"
+    type: preprint
+    id: "doi:10.48550/arXiv.2204.09129"
+    authors:
+      - Alexander E. Black
+    relationship: other
+    note: >-
+      Constructs ordered shadow paths on lattice polytopes via hierarchical objective weights with
+      length bounds depending on lattice and level parameters, whereas the present results hold
+      for arbitrary real geometric realizations of combinatorial cubes with exact graph-distance
+      length at most d.
+  - title: "Finding Short Paths on Simple Polytopes"
+    type: preprint
+    id: "doi:10.48550/arXiv.2603.05482"
+    authors:
+      - Alexander E. Black
+      - Raphael Steiner
+    relationship: other
+    note: >-
+      Establishes computational hardness of finding shortest monotone paths on general simple
+      polytopes, contrasting with the existential shortest-shadow guarantee on combinatorial cubes
+      formalized here.
+  - title: "Any Proof of Polynomial Hirsch Must be Completely Incoherent"
+    type: preprint
+    id: "doi:10.48550/arXiv.2607.11628"
+    authors:
+      - Alexander E. Black
+      - Lei Xue
+    relationship: other
+    note: >-
+      Theorem 1.1 constructs general polytopes with a fixed linear objective for which every full
+      coherent monotone path from minimum to maximum is exponentially long, using strictly more
+      facets than a combinatorial cube of the same dimension.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all five headline theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound) and zero
+    native_decide. Proves fixed-objective shortest shadow paths for arbitrary target linear
+    objectives (including positive-dimensional optimal faces), simultaneous endpoint catalogs for
+    all ordered vertex pairs in any prescribed coordinate order, and Mathlib exposed-face,
+    extreme-point, and exposed-edge identifications for all realizations of combinatorial d-cubes
+    in every dimension d : ℕ. Strongly polynomial-time algorithmic preprocessing to recover the
+    auxiliary objective from an H-representation is a separate algorithmic question not claimed or
+    formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted mathematical proof discovery (backward runner-up flag construction for fixed
+        objectives and exponentially weighted facet-slack catalogs for simultaneous routing),
+        exact rational verification scripts, Lean 4.35.0 formalization over Mathlib, automated
+        cross-vendor blind statement-fidelity and literature audits, and standalone module-system
+        packaging under human supervision by Toru Tanaka.
+  notes: >-
+    Agentic LLM workflows assisted with discovering the fixed-objective flag induction and
+    simultaneous facet-weight catalog proofs, formalizing all modules in Lean 4.35.0 over Mathlib,
+    running cross-vendor blind specification audits, and packaging this standalone Palomar
+    Comparator repository under supervision by Toru Tanaka. Every proof step is verified
+    mechanically by the Lean 4.35.0 kernel.
+fidelity:
+  divergences: >-
+    All definitions in Challenge.lean are stated directly over Mathlib's convexHull, affineSpan,
+    IsExposed, extremePoints, segment, and SimpleGraph.dist with no hidden hypotheses. Seven
+    formalization conventions deserve explicit disclosure:
+    (1) Combinatorial cube realization model (Cube d): a realized combinatorial d-cube is encoded
+    by its 2^d distinct labelled points P.point : (Fin d -> Bool) -> (Fin d -> ℝ) spanning ℝ^d
+    affinely (spans : affineSpan ℝ (Set.range point) = ⊤) such that the nonempty vertex subsets
+    exposed by real linear functionals are precisely the coordinate faces box s u. Because every
+    nonempty face of a convex polytope in ℝ^d is exposed, this is mathematically equivalent to a
+    full-dimensional geometric polytope in ℝ^d whose face lattice is isomorphic to that of [0, 1]^d.
+    The three Comparator-checked bridge theorems exposed_iff_box_hull, extremePoints_body, and
+    exposed_edge_segment verify directly against Mathlib's IsExposed, extremePoints, and segment
+    that P.body has the exact geometric faces, extreme points, and edge segments of the realization,
+    and P.graph is defined geometrically as the exposed-edge 1-skeleton.
+    (2) Ray parametrization vs. convex segment (pencil and Shadows): Black (2026, Section 2)
+    defines a shadow path via the maximizers of lambda * w + (1 - lambda) * c for lambda in [0, 1]
+    (with w uniquely maximized at u and c uniquely maximized at v). Our pencil w + t * c over
+    t in [0, infinity) is the exact positive rescaling (1 + t) * (lambda * w + (1 - lambda) * c)
+    under lambda = 1 / (1 + t) in (0, 1], which has identical argmax sets for every t >= 0, while
+    Shadows enforces constant unique optimality of v on [T, infinity) together with v in F
+    (optimality for c at lambda = 0). In addition, Trace.pivot enforces strict non-degeneracy:
+    at every switching time tau, the exact argmax set is the two-vertex edge {u, v} (excluding
+    multi-vertex degenerate ties), and at every non-switching t >= 0 the maximizer is unique.
+    (3) Arbitrary (possibly degenerate) target objectives in shortestShadowPaths: whereas Black
+    (2026, Section 2) assumes without loss of generality that the target objective c has a unique
+    maximizer, shortestShadowPaths holds for every linear objective c : Space d ->ₗ[ℝ] ℝ,
+    including c = 0 and targets whose maximizing face F has positive dimension, reaching the unique
+    nearest vertex v in F in exactly P.graph.dist u v <= d pivots and remaining uniquely optimal
+    at v for all finite t >= T. When c has a unique maximizer v, F = {v} and the statement
+    specializes directly to Black's unique-optimum setting.
+    (4) Body-level vs. vertex-level exposure in shortestShadowPaths vs. endpointCatalog:
+    shortestShadowPaths states initial unique optimality directly on the full convex body
+    (winners P.body w = {P.point u}), whereas endpointCatalog states vertex-level unique exposure
+    (winners Set.univ (fun x => w u (P.point x)) = {u} and similarly for c v). By
+    ExposedGeometry.maximizing_face (and exposed_iff_box_hull), vertex-level unique exposure is
+    equivalent to body-level unique exposure winners P.body a = {P.point u}.
+    (5) Subface parameter S of Shadows, nonempty hypothesis hF, and graph connectedness: Shadows
+    takes a vertex subset S (always instantiated to Set.univ in Challenge.lean) so the inductive
+    proof in FixedObjective.lean can state traces restricted to cubical subfaces box s u; in
+    exposed_iff_box_hull, the hypothesis hF : F.Nonempty excludes the empty set (which is
+    vacuously exposed under Mathlib's IsExposed); and GraphDistance.graph_distance proves
+    P.graph.dist u v = (differs u v).card, so P.graph is connected and Mathlib's SimpleGraph.dist
+    = 0 fallback for unreachable pairs never applies.
+    (6) Dimension d = 0: both theorems quantify over all d : ℕ, including the trivial
+    0-dimensional point cube (where T = 0, steps = [], dist = 0 <= 0, and exposed_edge_segment
+    holds vacuously for the edgeless 0-cube).
+    (7) Existential vs. algorithmic scope: Open Problem 3.5 asks whether a combinatorial cube can
+    force every shadow path between two fixed vertices to have exponential length. Theorems 1 and
+    2 refute this unconditionally by proving existence of length-dist(u, v) <= d shadow paths (and
+    simultaneous endpoint catalogs) on every realization; strongly polynomial-time computation of
+    the auxiliary objective from an H-representation is not formalized here.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Cross-vendor blind Lean 4 specification audit (Claude translator, Gemini referee)"
+    - "Automated statement-fidelity, literature, and Lean hygiene audit"
+    - "Standalone Lean 4.35.0 build, axiom, and Palomar Comparator verification"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. A cross-vendor blind Lean 4 specification
+    audit of Challenge.lean (Claude blind back-translator, Gemini independent referee) returned
+    PASS across all six checklist dimensions (quantifiers, domains, boundary_cases,
+    inequality_direction, non_vacuity, faithfulness) with zero blockers and zero major issues (the
+    only minor flag noted Mathlib.Basic.Real.Basic, which is a valid Mathlib v4.35.0 module path
+    verified by lake build). Palomar Comparator checks all five headline theorems listed in
+    comparator.json; Lean 4.35.0 checks all supporting modules in ShortestShadowPathsOnCubes/. A
+    12-venue public prior-art search and OpenAlex forward-citation audit completed on 2026-12-06
+    (detailed in sources[0].note and README.md) found no prior negative resolution of Black's Open
+    Problem 3.5 within the searched venues; priority outside those searched venues cannot be ruled
+    out.
+alignment:
+  namespace: ShortestShadowPathsOnCubes
+  statements:
+    - source: >-
+        Theorem 1: Fixed-objective shortest shadow path of length P.graph.dist u v <= d to the
+        unique nearest optimizer (answering Black Open Problem 3.5 negatively)
+      lean: "ShortestShadowPathsOnCubes.shortestShadowPaths"
+      module: Challenge
+      status: proved
+      note: >-
+        Holds for every dimension d, every geometric realization P of a combinatorial d-cube,
+        every starting vertex u, and every linear objective c (including positive-dimensional
+        optimal faces).
+    - source: >-
+        Theorem 2: Simultaneous endpoint catalogs (w_u, c_v) routing all ordered vertex pairs
+        along geodesics in any prescribed coordinate order
+      lean: "ShortestShadowPathsOnCubes.endpointCatalog"
+      module: Challenge
+      status: proved
+      note: >-
+        Realizes every prescribed coordinate-order geodesic on P simultaneously using two
+        vertex-indexed families of strictly exposing linear objectives.
+    - source: "Geometric bridge: Mathlib IsExposed sets of P.body equal convex hulls of box s u"
+      lean: "ShortestShadowPathsOnCubes.exposed_iff_box_hull"
+      module: Challenge
+      status: proved
+      note: >-
+        Identifies nonempty Mathlib exposed sets of P.body with convex hulls of combinatorial
+        coordinate faces.
+    - source: "Geometric bridge: Mathlib extreme points of P.body equal Set.range P.point"
+      lean: "ShortestShadowPathsOnCubes.extremePoints_body"
+      module: Challenge
+      status: proved
+      note: >-
+        Confirms that the 2^d labelled vertices are precisely the extreme points of the realized
+        convex polytope P.body.
+    - source: "Geometric bridge: exposed edges of P.graph are Mathlib exposed geometric segments"
+      lean: "ShortestShadowPathsOnCubes.exposed_edge_segment"
+      module: Challenge
+      status: proved
+      note: >-
+        Confirms that every edge in P.graph is exposed in Mathlib's sense as the full line
+        segment segment ℝ (P.point u) (P.point v) in P.body.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
